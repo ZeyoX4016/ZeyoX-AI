@@ -1,0 +1,59 @@
+// @see - https://www.electron.build/configuration/configuration
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.zeyox.ai.editor",
+  "asar": true,
+  "productName": "ZeyoX AI Editor",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist",
+    "dist-electron"
+  ],
+  "extraResources": [
+    {
+      "from": "python_engine",
+      "to": "python_engine",
+      "filter": [
+        "**/*",
+        "!env/include/**",
+        "!env/share/**",
+        "!**/__pycache__/*",
+        "!**/*.pyc",
+        "!**/*.pyo",
+        "!**/*.dist-info/**"
+      ]
+    }
+  ],
+  "mac": {
+    "icon": "build/icon.icns",
+    "target": [
+      "dir"
+    ],
+    "artifactName": "${productName}-Mac-${version}.${ext}"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "artifactName": "${productName}-Windows-${version}-Setup.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": false
+  },
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "artifactName": "${productName}-Linux-${version}.${ext}"
+  }
+}
